@@ -1,0 +1,24 @@
+# PRD is private, never push it
+prd.md
+
+# Local user data (PRD NFR-04)
+app_data/
+*.db
+*.db-wal
+*.db-shm
+*.zip
+_import_staging/
+_backup_old/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,7 @@
+streamlit
+rapidocr-onnxruntime
+onnxruntime
+Pillow
+opencv-python-headless
+altair
+pytest
