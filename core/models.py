@@ -179,3 +179,14 @@ class Expense:
             created_at=str(row["created_at"]),
             updated_at=str(row["updated_at"]),
         )
+
+
+@dataclass(frozen=True)
+class DraftResult:
+    """Hasil ekstraksi 1 struk = 1 baris draft (wajib direview pengguna)."""
+
+    expense_date: str
+    item_name: str
+    category: str
+    amount: int | None
+

@@ -1,1 +1,490 @@
-[]
+{
+  "version": 1,
+  "today": "2026-12-28",
+  "samples": [
+    {
+      "id": "printed_01",
+      "type": "printed",
+      "description": "Struk Indomaret dengan SUBTOTAL, DISKON, HEMAT, TOTAL, TUNAI, KEMBALI, PPN, telepon, dan NPWP",
+      "lines": [
+        "INDOMARET CONTOH RAYA",
+        "JL. CONTOH NO. 10 JAKARTA",
+        "TELP 021-5550000",
+        "NPWP 00.000.000.0-000.000",
+        "24/12/2026 10:15:22",
+        "MINERAL WATER 2 10.000",
+        "ROTI TAWAR 1 18.000",
+        "SABUN MANDI 1 22.500",
+        "SUBTOTAL 50.500",
+        "DISKON 5.000",
+        "ANDA HEMAT 5.000",
+        "TOTAL 45.500",
+        "TUNAI 50.000",
+        "KEMBALI 4.500",
+        "PPN 4.509"
+      ],
+      "expected": {
+        "expense_date": "2026-12-24",
+        "item_name": "INDOMARET CONTOH RAYA",
+        "amount": 45500,
+        "category": "Belanja Harian"
+      }
+    },
+    {
+      "id": "printed_02",
+      "type": "printed",
+      "description": "Struk Alfamart menggunakan TOTAL BELANJA",
+      "lines": [
+        "ALFAMART SUKA MAJU",
+        "JL. DUMMY BARAT NO. 5",
+        "TELP 021-5550101",
+        "20-12-2026 18:40",
+        "SUSU UHT 2 15.000",
+        "TISSUE 1 17.500",
+        "SUB TOTAL 32.500",
+        "TOTAL BELANJA 32.500",
+        "TUNAI 100.000",
+        "KEMBALI 67.500"
+      ],
+      "expected": {
+        "expense_date": "2026-12-20",
+        "item_name": "ALFAMART SUKA MAJU",
+        "amount": 32500,
+        "category": "Belanja Harian"
+      }
+    },
+    {
+      "id": "printed_03",
+      "type": "printed",
+      "description": "Struk RM Padang menggunakan JUMLAH BAYAR",
+      "lines": [
+        "RM PADANG SEDERHANA DUMMY",
+        "JALAN MERDEKA NO. 12",
+        "18/12/2026 12:35",
+        "NASI RENDANG 2 50.000",
+        "ES TEH MANIS 2 18.000",
+        "JUMLAH BAYAR Rp 68.000",
+        "CASH 100.000",
+        "CHANGE 32.000"
+      ],
+      "expected": {
+        "expense_date": "2026-12-18",
+        "item_name": "RM PADANG SEDERHANA DUMMY",
+        "amount": 68000,
+        "category": "Makanan & Minuman"
+      }
+    },
+    {
+      "id": "printed_04",
+      "type": "printed",
+      "description": "Struk restoran dengan GRAND TOTAL, SUBTOTAL, dan PB1/Service",
+      "lines": [
+        "RESTO NUSANTARA CONTOH",
+        "JL. MAWAR NO. 8 BANDUNG",
+        "15 Des 2026 19:20",
+        "AYAM BAKAR 2 110.000",
+        "MIE GORENG 1 45.000",
+        "SUBTOTAL 155.000",
+        "SERVICE 15.000",
+        "PB1 / TAX 15.500",
+        "GRAND TOTAL 185.500"
+      ],
+      "expected": {
+        "expense_date": "2026-12-15",
+        "item_name": "RESTO NUSANTARA CONTOH",
+        "amount": 185500,
+        "category": "Makanan & Minuman"
+      }
+    },
+    {
+      "id": "printed_05",
+      "type": "printed",
+      "description": "Struk cafe dengan akhiran desimal ,00",
+      "lines": [
+        "KOPI SENJA DUMMY",
+        "JL. SENJA NO. 3",
+        "22.12.2026 09:10",
+        "LATTE 2 54.000,00",
+        "TOTAL Rp 54.000,00"
+      ],
+      "expected": {
+        "expense_date": "2026-12-22",
+        "item_name": "KOPI SENJA DUMMY",
+        "amount": 54000,
+        "category": "Makanan & Minuman"
+      }
+    },
+    {
+      "id": "printed_06",
+      "type": "printed",
+      "description": "Struk bakery dengan sen desimal non-nol untuk pembulatan round half-up",
+      "lines": [
+        "ROTIKU BAKERY CONTOH",
+        "23/12/2026 16:05",
+        "CROISSANT 2 34.090,45",
+        "TOTAL 37.499,50"
+      ],
+      "expected": {
+        "expense_date": "2026-12-23",
+        "item_name": "ROTIKU BAKERY CONTOH",
+        "amount": 37500,
+        "category": "Makanan & Minuman"
+      }
+    },
+    {
+      "id": "printed_07",
+      "type": "printed",
+      "description": "Struk SPBU Pertamina menggunakan HARGA JUAL",
+      "lines": [
+        "SPBU PERTAMINA 00.000.00",
+        "JL. RAYA CONTOH KM 5",
+        "21/12/2026 07:45:10",
+        "PERTAMAX 7.75 L",
+        "HARGA JUAL Rp 100.000",
+        "TUNAI 100.000",
+        "KEMBALI 0"
+      ],
+      "expected": {
+        "expense_date": "2026-12-21",
+        "item_name": "SPBU PERTAMINA 00.000.00",
+        "amount": 100000,
+        "category": "Transportasi"
+      }
+    },
+    {
+      "id": "printed_08",
+      "type": "printed",
+      "description": "Struk apotek menggunakan TOTAL BAYAR",
+      "lines": [
+        "APOTEK KIMIA FARMA DUMMY",
+        "TELP 0812-0000-0000",
+        "19/12/2026 14:22",
+        "VITAMIN C 1 45.000",
+        "OBAT FLU 1 42.500",
+        "TOTAL BAYAR 87.500"
+      ],
+      "expected": {
+        "expense_date": "2026-12-19",
+        "item_name": "APOTEK KIMIA FARMA DUMMY",
+        "amount": 87500,
+        "category": "Kesehatan"
+      }
+    },
+    {
+      "id": "printed_09",
+      "type": "printed",
+      "description": "Struk Gramedia dengan header STRUK PEMBELIAN dan baris alamat JL.",
+      "lines": [
+        "STRUK PEMBELIAN",
+        "GRAMEDIA CONTOH MALL",
+        "JL. CONTOH TIMUR NO. 99",
+        "17/12/2026 15:00",
+        "BUKU PYTHON 1 149.000",
+        "TOTAL 149.000"
+      ],
+      "expected": {
+        "expense_date": "2026-12-17",
+        "item_name": "GRAMEDIA CONTOH MALL",
+        "amount": 149000,
+        "category": "Pendidikan"
+      }
+    },
+    {
+      "id": "printed_10",
+      "type": "printed",
+      "description": "Struk bioskop XXI menggunakan TOTAL PEMBAYARAN",
+      "lines": [
+        "CINEMA XXI DUMMY",
+        "RECEIPT",
+        "14/12/2026 20:10",
+        "TIKET REG 2 90.000",
+        "TOTAL PEMBAYARAN Rp 90.000"
+      ],
+      "expected": {
+        "expense_date": "2026-12-14",
+        "item_name": "CINEMA XXI DUMMY",
+        "amount": 90000,
+        "category": "Hiburan"
+      }
+    },
+    {
+      "id": "printed_11",
+      "type": "printed",
+      "description": "Struk parkir dengan tahun 2 digit",
+      "lines": [
+        "SECURE PARKING DUMMY",
+        "24/12/26 17:30",
+        "NO. TIKET 20261224001",
+        "TOTAL 12.000",
+        "TUNAI 20.000",
+        "KEMBALI 8.000"
+      ],
+      "expected": {
+        "expense_date": "2026-12-24",
+        "item_name": "SECURE PARKING DUMMY",
+        "amount": 12000,
+        "category": "Transportasi"
+      }
+    },
+    {
+      "id": "printed_12",
+      "type": "printed",
+      "description": "Struk warung dengan baris TOTAL ITEM 3 dan TOTAL 52.000",
+      "lines": [
+        "WARUNG BU CONTOH",
+        "26/12/2026 13:12",
+        "SATE AYAM 2 36.000",
+        "BAKSO 1 16.000",
+        "TOTAL ITEM 3",
+        "TOTAL 52.000"
+      ],
+      "expected": {
+        "expense_date": "2026-12-26",
+        "item_name": "WARUNG BU CONTOH",
+        "amount": 52000,
+        "category": "Makanan & Minuman"
+      }
+    },
+    {
+      "id": "screenshot_01",
+      "type": "screenshot",
+      "description": "Screenshot QRIS GoPay dengan Pembayaran Berhasil, Merchant:, tanggal Des, dan nomor referensi",
+      "lines": [
+        "Pembayaran Berhasil",
+        "24 Des 2026 14:30 WIB",
+        "Rp 38.000",
+        "Merchant: Janji Jiwa Dummy",
+        "ID Referensi 2026122400012345"
+      ],
+      "expected": {
+        "expense_date": "2026-12-24",
+        "item_name": "Janji Jiwa Dummy",
+        "amount": 38000,
+        "category": "Makanan & Minuman"
+      }
+    },
+    {
+      "id": "screenshot_02",
+      "type": "screenshot",
+      "description": "Screenshot QRIS OVO dengan label Merchant dan nilai di baris berikutnya",
+      "lines": [
+        "Transaksi Berhasil",
+        "24 December 2026",
+        "Rp 64.500",
+        "Merchant",
+        "Alfamidi Contoh",
+        "No. Ref 887766554433"
+      ],
+      "expected": {
+        "expense_date": "2026-12-24",
+        "item_name": "Alfamidi Contoh",
+        "amount": 64500,
+        "category": "Belanja Harian"
+      }
+    },
+    {
+      "id": "screenshot_03",
+      "type": "screenshot",
+      "description": "Screenshot QRIS DANA dengan biaya admin Rp 0 dan tanggal ISO",
+      "lines": [
+        "Pembayaran Berhasil",
+        "2026-12-12 09:45",
+        "Merchant: Apotek K-24 Contoh",
+        "Biaya Admin Rp 0",
+        "Rp 42.000"
+      ],
+      "expected": {
+        "expense_date": "2026-12-12",
+        "item_name": "Apotek K-24 Contoh",
+        "amount": 42000,
+        "category": "Kesehatan"
+      }
+    },
+    {
+      "id": "screenshot_04",
+      "type": "screenshot",
+      "description": "Screenshot ShopeePay dengan label Nama Merchant dan bulan Desember",
+      "lines": [
+        "Transaksi Berhasil",
+        "15 Desember 2026",
+        "Nama Merchant: HokBen Dummy",
+        "Rp 79.000",
+        "No. Pesanan 123456789012"
+      ],
+      "expected": {
+        "expense_date": "2026-12-15",
+        "item_name": "HokBen Dummy",
+        "amount": 79000,
+        "category": "Makanan & Minuman"
+      }
+    },
+    {
+      "id": "screenshot_05",
+      "type": "screenshot",
+      "description": "Screenshot transfer bank nominal besar dengan desimal ,00 dan nomor rekening 10 digit",
+      "lines": [
+        "BERHASIL",
+        "20/12/2026 11:02:19",
+        "Penerima",
+        "TOKO BUKU CONTOH",
+        "No. Rek 1234567890",
+        "Rp 1.250.000,00"
+      ],
+      "expected": {
+        "expense_date": "2026-12-20",
+        "item_name": "TOKO BUKU CONTOH",
+        "amount": 1250000,
+        "category": "Pendidikan"
+      }
+    },
+    {
+      "id": "screenshot_06",
+      "type": "screenshot",
+      "description": "Screenshot pembayaran PLN dengan biaya admin Rp 2.500 dan TOTAL TRANSAKSI",
+      "lines": [
+        "Transfer Berhasil",
+        "11.12.2026 21:05",
+        "Tujuan: PLN Prabayar Dummy",
+        "No. Ref 987654321012",
+        "Biaya Rp 2.500",
+        "TOTAL TRANSAKSI Rp 202.500"
+      ],
+      "expected": {
+        "expense_date": "2026-12-11",
+        "item_name": "PLN Prabayar Dummy",
+        "amount": 202500,
+        "category": "Tagihan & Utilitas"
+      }
+    },
+    {
+      "id": "screenshot_07",
+      "type": "screenshot",
+      "description": "Screenshot GoRide dengan label NOMINAL dan status Transaksi Sukses",
+      "lines": [
+        "Transaksi Sukses",
+        "22 Des 2026 08:15",
+        "Penerima: GoRide Contoh",
+        "NOMINAL",
+        "Rp 18.000"
+      ],
+      "expected": {
+        "expense_date": "2026-12-22",
+        "item_name": "GoRide Contoh",
+        "amount": 18000,
+        "category": "Transportasi"
+      }
+    },
+    {
+      "id": "screenshot_08",
+      "type": "screenshot",
+      "description": "Screenshot QRIS dengan baris Merchant ID sebelum baris Merchant",
+      "lines": [
+        "Pembayaran Berhasil",
+        "19 Des 2026 19:00",
+        "Merchant ID: ID1029384756",
+        "Merchant: CGV Grand Contoh",
+        "Rp 55.000"
+      ],
+      "expected": {
+        "expense_date": "2026-12-19",
+        "item_name": "CGV Grand Contoh",
+        "amount": 55000,
+        "category": "Hiburan"
+      }
+    },
+    {
+      "id": "screenshot_09",
+      "type": "screenshot",
+      "description": "Screenshot e-wallet SUCCESS tanpa label merchant eksplisit",
+      "lines": [
+        "SUCCESS",
+        "TOKO LAUNDRY CONTOH",
+        "25/12/2026",
+        "Rp 25.000"
+      ],
+      "expected": {
+        "expense_date": "2026-12-25",
+        "item_name": "TOKO LAUNDRY CONTOH",
+        "amount": 25000,
+        "category": "Belanja Harian"
+      }
+    },
+    {
+      "id": "degraded_01",
+      "type": "degraded",
+      "description": "Daftar baris kosong",
+      "lines": [],
+      "expected": {
+        "expense_date": "2026-12-28",
+        "item_name": "",
+        "amount": null,
+        "category": "Belanja Harian"
+      }
+    },
+    {
+      "id": "degraded_02",
+      "type": "degraded",
+      "description": "Karakter acak akibat OCR gagal total",
+      "lines": [
+        "@@@###$$$",
+        "12 !! ??",
+        "--- ==="
+      ],
+      "expected": {
+        "expense_date": "2026-12-28",
+        "item_name": "",
+        "amount": null,
+        "category": "Belanja Harian"
+      }
+    },
+    {
+      "id": "degraded_03",
+      "type": "degraded",
+      "description": "Struk buram sebagian tanpa nominal total yang terbaca",
+      "lines": [
+        "WARUNG CONTOH",
+        "10/12/2026",
+        "NASI GORENG ###",
+        "TOT** ***.***"
+      ],
+      "expected": {
+        "expense_date": "2026-12-10",
+        "item_name": "WARUNG CONTOH",
+        "amount": null,
+        "category": "Makanan & Minuman"
+      }
+    },
+    {
+      "id": "degraded_04",
+      "type": "degraded",
+      "description": "Tanggal di masa depan harus jatuh kembali ke hari ini",
+      "lines": [
+        "TOKO CONTOH",
+        "05/01/2027",
+        "TOTAL 15.000"
+      ],
+      "expected": {
+        "expense_date": "2026-12-28",
+        "item_name": "TOKO CONTOH",
+        "amount": 15000,
+        "category": "Belanja Harian"
+      }
+    },
+    {
+      "id": "degraded_05",
+      "type": "degraded",
+      "description": "Tanggal tidak valid pada kalender (31 Februari) harus jatuh kembali ke hari ini",
+      "lines": [
+        "MINIMARKET CONTOH",
+        "31/02/2026",
+        "TOTAL 27.500"
+      ],
+      "expected": {
+        "expense_date": "2026-12-28",
+        "item_name": "MINIMARKET CONTOH",
+        "amount": 27500,
+        "category": "Belanja Harian"
+      }
+    }
+  ]
+}
