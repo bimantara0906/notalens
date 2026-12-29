@@ -4,4 +4,3 @@ onnxruntime
 Pillow
 opencv-python-headless
 altair
-pytest

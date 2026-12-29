@@ -14,7 +14,9 @@ from core import models, ocr_engine, receipt_parser, storage
 from ui.common import (
     MIN_DATE,
     SOURCE_LABELS,
+    clear_data_cache,
     format_rupiah,
+    get_ocr_engine,
     set_flash,
     show_validation_errors,
 )
@@ -131,6 +133,7 @@ def _render_manual_form(conn: sqlite3.Connection, data_dir: Path) -> None:
         except models.ValidationError as exc:
             show_validation_errors(exc)
         else:
+            clear_data_cache()
             set_flash(
                 "success",
                 f"Transaksi **{item_name.strip()}** ({format_rupiah(amt_val or 0)}) berhasil disimpan.",
@@ -147,6 +150,7 @@ def _handle_incoming_file(uploaded: Any, source: str) -> None:
 
     with st.spinner("Mengompres & membaca nota..."):
         try:
+            get_ocr_engine()
             draft = build_draft(
                 uploaded.getvalue(),
                 getattr(uploaded, "name", None),
@@ -291,6 +295,7 @@ def _render_draft_review(conn: sqlite3.Connection, data_dir: Path) -> None:
             st.session_state["inp_draft_errors"] = exc
         else:
             saved_name = (d_name or "").strip()
+            clear_data_cache()
             _clear_draft()
             st.session_state["inp_nonce"] = st.session_state.get("inp_nonce", 0) + 1
             set_flash(

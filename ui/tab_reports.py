@@ -11,7 +11,13 @@ import altair as alt
 import streamlit as st
 
 from core import database, storage
-from ui.common import MIN_DATE, format_rupiah, set_flash
+from ui.common import (
+    MIN_DATE,
+    cached_category_csv,
+    clear_data_cache,
+    format_rupiah,
+    set_flash,
+)
 
 _DAY_NAMES = ("Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min")
 _RECAP_WEEK = "Minggu Ini"
@@ -186,7 +192,9 @@ def _render_monthly(conn: sqlite3.Connection, today: date) -> None:
     )
 
 
-def _render_category_recap(conn: sqlite3.Connection, today: date) -> None:
+def _render_category_recap(
+    conn: sqlite3.Connection, data_dir: Path, today: date
+) -> None:
     st.divider()
     st.subheader("Rekapitulasi Kategori & 5 Pengeluaran Terbesar")
 
@@ -228,7 +236,16 @@ def _render_category_recap(conn: sqlite3.Connection, today: date) -> None:
     st.caption(f"Periode: **{period_label}** ({start.isoformat()} s.d. {end.isoformat()})")
     cat_rows = database.category_summary(conn, start, end)
 
-    csv_bytes = storage.category_summary_csv_bytes(period_label, cat_rows)
+    csv_bytes = (
+        cached_category_csv(
+            str(data_dir / storage.DB_FILENAME),
+            period_label,
+            start.isoformat(),
+            end.isoformat(),
+        )
+        if cat_rows
+        else b""
+    )
     st.download_button(
         "Unduh CSV rekap kategori",
         data=csv_bytes,
@@ -351,6 +368,7 @@ def _render_backup(conn: sqlite3.Connection, data_dir: Path) -> None:
                 except Exception as exc:
                     set_flash("error", f"Pemulihan backup gagal: {exc}")
                 else:
+                    clear_data_cache()
                     st.session_state.pop("rep_backup_zip", None)
                     st.session_state["rep_zip_nonce"] = nonce + 1
                     set_flash("success", "Backup berhasil dipulihkan.")
@@ -367,7 +385,7 @@ def render(conn: sqlite3.Connection, data_dir: Path) -> None:
         _render_kpis(conn, today)
         _render_weekly(conn, today)
         _render_monthly(conn, today)
-        _render_category_recap(conn, today)
+        _render_category_recap(conn, data_dir, today)
 
     # Bagian backup tetap dirender meski database kosong agar restore selalu tersedia.
     _render_backup(conn, data_dir)

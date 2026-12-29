@@ -286,3 +286,49 @@ def test_image_uploaders_enforce_15mb_limit(app_env: Path) -> None:
     assert uploaders["inp_up_0"] == storage.MAX_UPLOAD_MB
     assert uploaders[f"hist_edit_photo_{eid}"] == storage.MAX_UPLOAD_MB
     assert uploaders["rep_zip_0"] == 512
+
+
+def test_csv_cache_reuses_result_and_invalidates_on_clear(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from ui import common
+
+    common.clear_data_cache()
+    db_path = tmp_path / storage.DB_FILENAME
+    today = date.today()
+    conn = database.connect(db_path)
+    try:
+        storage.save_new_expense(
+            conn,
+            tmp_path,
+            expense_date=today.isoformat(),
+            item_name="Nasi Goreng",
+            category="Makanan & Minuman",
+            amount=18000,
+            input_source="manual",
+            today=today,
+        )
+    finally:
+        conn.close()
+
+    calls = 0
+    orig_iter = database.iter_all_expenses
+
+    def _counting_iter(*args, **kwargs):
+        nonlocal calls
+        calls += 1
+        return orig_iter(*args, **kwargs)
+
+    monkeypatch.setattr(database, "iter_all_expenses", _counting_iter)
+    sig = (None, None, None, None, "")
+
+    first = common.cached_expenses_csv(str(db_path), sig)
+    second = common.cached_expenses_csv(str(db_path), sig)
+    assert first == second
+    assert b"Nasi Goreng" in first
+    assert calls == 1
+
+    common.clear_data_cache()
+    third = common.cached_expenses_csv(str(db_path), sig)
+    assert third == first
+    assert calls == 2

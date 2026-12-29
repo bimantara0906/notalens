@@ -13,6 +13,8 @@ from core import database, models, storage
 from ui.common import (
     MIN_DATE,
     SOURCE_LABELS,
+    cached_expenses_csv,
+    clear_data_cache,
     format_rupiah,
     set_flash,
     show_validation_errors,
@@ -191,6 +193,7 @@ def _render_detail(
             except LookupError as exc:
                 st.error(str(exc))
             else:
+                clear_data_cache()
                 st.session_state.pop("hist_confirm_delete", None)
                 set_flash("success", f"Transaksi **#{exp.id}** berhasil diperbarui.")
                 st.rerun()
@@ -212,6 +215,7 @@ def _render_detail(
                     except LookupError as exc:
                         st.error(str(exc))
                     else:
+                        clear_data_cache()
                         st.session_state.pop("hist_confirm_delete", None)
                         set_flash("success", f"Transaksi **#{exp.id}** berhasil dihapus.")
                         st.rerun()
@@ -294,7 +298,11 @@ def render(conn: sqlite3.Connection, data_dir: Path) -> None:
     with m2:
         st.metric("Total Pengeluaran", format_rupiah(total_amount))
     with m3:
-        csv_bytes = storage.expenses_csv_bytes(database.iter_all_expenses(conn, flt))
+        csv_bytes = (
+            cached_expenses_csv(str(data_dir / storage.DB_FILENAME), filter_sig)
+            if count > 0
+            else b""
+        )
         st.download_button(
             "Unduh CSV transaksi",
             data=csv_bytes,
