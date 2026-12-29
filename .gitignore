@@ -7,6 +7,7 @@ app_data/
 *.db-wal
 *.db-shm
 *.zip
+!mobile_android/test/fixtures/phase1_backup.zip
 _import_staging/
 _backup_old/
 

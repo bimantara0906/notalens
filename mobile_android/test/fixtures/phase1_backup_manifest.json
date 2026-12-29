@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "id": 1,
+      "expense_date": "2026-10-05",
+      "item_name": "Indomaret Contoh",
+      "category": "Belanja Harian",
+      "amount": 45500,
+      "input_source": "camera",
+      "receipt_path": "receipts/2026-10/bdc4e09a-16ea-43f8-a585-4a39136fee3a.jpg",
+      "notes": null,
+      "created_at": "2026-12-29T07:19:25Z",
+      "updated_at": "2026-12-29T07:19:25Z"
+    },
+    {
+      "id": 2,
+      "expense_date": "2026-11-12",
+      "item_name": "Kopi Kenangan Contoh",
+      "category": "Makanan & Minuman",
+      "amount": 28000,
+      "input_source": "screenshot",
+      "receipt_path": "receipts/2026-11/0364535d-e60a-4686-869f-2a5eb0e155cb.jpg",
+      "notes": "QRIS dummy",
+      "created_at": "2026-12-29T07:19:25Z",
+      "updated_at": "2026-12-29T07:19:25Z"
+    },
+    {
+      "id": 3,
+      "expense_date": "2026-12-01",
+      "item_name": "Pertamina SPBU Contoh",
+      "category": "Transportasi",
+      "amount": 150000,
+      "input_source": "manual",
+      "receipt_path": null,
+      "notes": "=SUM(A1) uji formula",
+      "created_at": "2026-12-29T07:19:25Z",
+      "updated_at": "2026-12-29T07:19:25Z"
+    },
+    {
+      "id": 4,
+      "expense_date": "2026-12-20",
+      "item_name": "Apotek Sehat Contoh",
+      "category": "Kesehatan",
+      "amount": 87250,
+      "input_source": "camera",
+      "receipt_path": "receipts/2026-12/be748cf2-1ecd-49ff-9652-f5ac02f2d2fc.jpg",
+      "notes": "Catatan unicode: é ü 日本 ✓",
+      "created_at": "2026-12-29T07:19:25Z",
+      "updated_at": "2026-12-29T07:19:25Z"
+    },
+    {
+      "id": 5,
+      "expense_date": "2026-12-24",
+      "item_name": "Token PLN Contoh",
+      "category": "Tagihan & Utilitas",
+      "amount": 1000000000,
+      "input_source": "manual",
+      "receipt_path": null,
+      "notes": null,
+      "created_at": "2026-12-29T07:19:25Z",
+      "updated_at": "2026-12-29T07:19:25Z"
+    }
+  ],
+  "receipts": {
+    "receipts/2026-10/bdc4e09a-16ea-43f8-a585-4a39136fee3a.jpg": "d1f6e8cb3ead8a51f784e8107c80670fd0ee34976018d69c80e8fc585cdacbb5",
+    "receipts/2026-11/0364535d-e60a-4686-869f-2a5eb0e155cb.jpg": "ec23a5faad0db6a95cd88baac9a611bd68cb23147fa832452aa554a25323ccf1",
+    "receipts/2026-12/be748cf2-1ecd-49ff-9652-f5ac02f2d2fc.jpg": "462d92a7af2d434565aec3627f0e218ef3edbb550aa58736144a0863e10867e5"
+  }
+}
