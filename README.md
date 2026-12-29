@@ -41,6 +41,45 @@ pip install -r requirements-dev.txt
 .venv\Scripts\python.exe -m pytest
 ```
 
+## Fase 2 — Aplikasi Android (`mobile_android/`)
+
+**Status:** Milestone 2.1 (fondasi Flutter, skema SQLite `user_version = 1`, siklus hidup foto nota, serta Export/Import backup `.zip` atomik) sudah ditulis pada branch `phase-2`. **Kode Dart/Flutter belum diuji** karena Flutter SDK, JDK 17, dan Android SDK belum terpasang di mesin ini.
+
+- **Application ID:** `id.notalens.app` (`minSdk = 26`, `targetSdk >= 34`, `android:allowBackup="false"`, tanpa izin `INTERNET` pada build rilis).
+- **Struktur utama:**
+  - `mobile_android/lib/core/models/expense.dart` — konstanta kategori, validasi input, dan model `Expense`.
+  - `mobile_android/lib/core/database/database_helper.dart` — koneksi SQLite v1 & CRUD terparameterisasi.
+  - `mobile_android/lib/core/storage/file_backup_service.dart` — siklus foto nota, anti-*Zip Slip*/*Zip Bomb*, dan *atomic rollback* impor `.zip`.
+  - `mobile_android/android/app/proguard-rules.pro` — aturan `-keep` untuk Google ML Kit.
+  - `mobile_android/test/database_test.dart` — pengujian DDL, validasi, CRUD, siklus foto, impor fixture Fase 1 (M-04), dan rollback.
+- **Belum dikerjakan (menyusul):**
+  - Milestone 2.2: kompresi adaptif gambar (`<= 300 KB`), retensi foto 3 bulan, `mlkit_ocr_service.dart`, dan `receipt_parser.dart` (paritas 100% korpus uji).
+  - Milestone 2.3: layar Input/Riwayat/Laporan (`fl_chart`), ekspor CSV, *banner* pengingat backup `> 7 hari` (`last_backup_at`), keystore rilis, dan `app-release.apk`.
+
+### Prasyarat & Perintah (Setelah Toolchain Terpasang)
+
+Prasyarat: Flutter SDK `3.19+` (Dart `3.3+`), JDK `17`, Android SDK API `34+`, dan perangkat/emulator Android `8.0+`.
+
+```powershell
+cd mobile_android
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
+
+> Catatan: file `android/gradlew`, `android/gradlew.bat`, `android/gradle/wrapper/gradle-wrapper.jar`, dan `android/local.properties` tidak disimpan di repo dan akan dibuat otomatis oleh Flutter saat perintah `flutter` dijalankan.
+
+Membuat ulang fixture backup Fase 1 (`mobile_android/test/fixtures/phase1_backup.zip`):
+
+```powershell
+.venv\Scripts\python.exe scripts\make_phase1_fixture.py
+```
+
+### Peringatan Data Lokal Android (RK-01)
+
+Data transaksi dan foto nota disimpan di *App-Specific Storage* dengan `android:allowBackup="false"`. Meng-*uninstall* aplikasi atau mengganti *signing key* (misalnya dari APK *debug* ke *release*) akan **menghapus seluruh data lokal**. Selalu ekspor backup `.zip` terlebih dahulu sebelum *uninstall* atau pembaruan APK manual.
+
 ## Lisensi
 
 Proyek ini dirilis di bawah lisensi [MIT](LICENSE).
