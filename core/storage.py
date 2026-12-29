@@ -19,7 +19,8 @@ from PIL import Image, ImageOps
 from core import database, models
 from core.models import Expense
 
-MAX_UPLOAD_BYTES = 15_728_640  # 15 MB
+MAX_UPLOAD_MB = 15
+MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024  # 15 MB
 MAX_RECEIPT_BYTES = 307_200  # 300 KB
 MAX_ZIP_ENTRIES = 25_000
 MAX_ZIP_TOTAL_BYTES = 500 * 1024 * 1024  # 500 MB
