@@ -496,7 +496,7 @@ class FileBackupService {
           }
           final outFile = File(target);
           await outFile.parent.create(recursive: true);
-          final data = entry.file.content as List<int>;
+          final data = entry.file.content;
           extractedBytes += data.length;
           if (extractedBytes > maxZipTotalBytes) {
             throw BackupImportException(
