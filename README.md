@@ -16,8 +16,8 @@ Aplikasi pencatat pengeluaran harian yang *local-first* dan *offline-capable*, d
 
 ## Tahap Pengembangan
 
-1. **Fase 1 (Saat Ini):** Versi web lokal untuk penggunaan harian dan validasi fitur inti.
-2. **Fase 2 (Rencana):** Aplikasi mobile Android dengan format data dan backup yang kompatibel.
+1. **Fase 1 (Done):** Versi web lokal untuk penggunaan harian dan validasi fitur inti.
+2. **Fase 2 (On Progress):** Aplikasi mobile Android dengan format data dan backup yang kompatibel.
 
 ## Cara Menjalankan
 
