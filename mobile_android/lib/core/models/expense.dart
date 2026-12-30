@@ -1,4 +1,5 @@
 /// Konstanta kategori, validasi, dan model [Expense] (port dari core/models.py).
+library;
 
 const List<String> categories = <String>[
   'Makanan & Minuman',

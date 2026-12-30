@@ -64,7 +64,7 @@ class FileBackupService {
         '_${p2(dt.hour)}${p2(dt.minute)}${p2(dt.second)}.zip';
   }
 
-  /// Menulis JPEG terkompresi ke receipts/YYYY-MM/<uuid4>.jpg dan mengembalikan path POSIX.
+  /// Menulis JPEG terkompresi ke `receipts/YYYY-MM/<uuid4>.jpg` dan mengembalikan path POSIX.
   Future<String> writeReceiptFile(Uint8List jpegBytes, String expenseDate) async {
     if (jpegBytes.length > maxReceiptBytes) {
       throw ArgumentError(
