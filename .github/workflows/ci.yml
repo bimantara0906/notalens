@@ -34,6 +34,7 @@ jobs:
         run: pytest -v
 
   phase2-flutter:
+    if: github.ref == 'refs/heads/phase-2' || github.base_ref == 'phase-2' || github.head_ref == 'phase-2'
     runs-on: ubuntu-latest
     defaults:
       run:
