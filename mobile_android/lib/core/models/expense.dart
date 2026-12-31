@@ -238,3 +238,36 @@ class Expense {
     };
   }
 }
+
+/// Hasil ekstraksi 1 struk = 1 baris draft (wajib direview pengguna).
+class DraftResult {
+  const DraftResult({
+    required this.expenseDate,
+    required this.itemName,
+    required this.category,
+    required this.amount,
+  });
+
+  final String expenseDate;
+  final String itemName;
+  final String category;
+  final int? amount;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is DraftResult &&
+            other.expenseDate == expenseDate &&
+            other.itemName == itemName &&
+            other.category == category &&
+            other.amount == amount);
+  }
+
+  @override
+  int get hashCode => Object.hash(expenseDate, itemName, category, amount);
+
+  @override
+  String toString() =>
+      'DraftResult(expenseDate: $expenseDate, itemName: $itemName, '
+      'category: $category, amount: $amount)';
+}

@@ -29,9 +29,11 @@ class FileBackupService {
   });
 
   static const int maxReceiptBytes = 307200; // 300 KB
+  static const int receiptRetentionMonths = 3;
   static const int defaultMaxZipEntries = 25000;
   static const int defaultMaxZipTotalBytes = 500 * 1024 * 1024; // 500 MB
   static const String receiptsDirName = 'receipts';
+  static const String draftCacheDirName = 'drafts';
   static const String stagingDirName = '_import_staging';
   static const String backupOldDirName = '_backup_old';
 
@@ -239,6 +241,75 @@ class FileBackupService {
   Future<void> deleteExpenseWithReceipt(int expenseId) async {
     final oldReceiptPath = await dbHelper.deleteExpense(expenseId);
     await deleteReceiptIfOrphan(oldReceiptPath);
+  }
+
+  /// Menghapus file foto transaksi > [retentionMonths] bulan lalu;
+  /// baris SQLite tetap dipertahankan dengan receipt_path = NULL.
+  Future<int> pruneOldReceipts({
+    DateTime? today,
+    int retentionMonths = receiptRetentionMonths,
+  }) async {
+    final refToday = today ?? localToday();
+    final cutoff = DatabaseHelper.subtractMonths(refToday, retentionMonths);
+    final expired = await dbHelper.findExpiredReceiptRows(cutoff);
+    if (expired.isEmpty) {
+      return 0;
+    }
+
+    await dbHelper.clearReceiptPaths(expired.map((e) => e.id).toList());
+    final receiptsRoot = p.normalize(p.join(dataDir, receiptsDirName));
+    final uniquePaths = <String>{for (final row in expired) row.receiptPath};
+    for (final relPath in uniquePaths) {
+      final absPath = safeReceiptAbsPath(relPath);
+      await deleteReceiptIfOrphan(relPath);
+      if (absPath != null) {
+        final parentDir = Directory(p.dirname(absPath));
+        if (p.normalize(parentDir.path) != receiptsRoot &&
+            await parentDir.exists()) {
+          final isEmpty = await parentDir.list().isEmpty;
+          if (isEmpty) {
+            await parentDir.delete();
+          }
+        }
+      }
+    }
+    return expired.length;
+  }
+
+  /// Menghapus file draft sementara di `<cacheRoot>/drafts/` yang berusia > [maxAge].
+  static Future<int> cleanupStaleDrafts(
+    String cacheRoot, {
+    DateTime? now,
+    Duration maxAge = const Duration(hours: 1),
+  }) async {
+    final draftsDir = Directory(p.join(cacheRoot, draftCacheDirName));
+    if (!await draftsDir.exists()) {
+      return 0;
+    }
+    final refNow = now ?? DateTime.now();
+    var deleted = 0;
+    await for (final entity in draftsDir.list()) {
+      if (entity is! File) {
+        continue;
+      }
+      final modified = await entity.lastModified();
+      if (refNow.difference(modified) > maxAge) {
+        await entity.delete();
+        deleted += 1;
+      }
+    }
+    return deleted;
+  }
+
+  /// Pemeliharaan saat aplikasi dibuka: retensi foto 3 bulan + cleanup cache draft.
+  Future<({int prunedReceipts, int deletedDrafts})> runStartupMaintenance({
+    required String cacheRoot,
+    DateTime? today,
+    DateTime? now,
+  }) async {
+    final pruned = await pruneOldReceipts(today: today);
+    final deleted = await cleanupStaleDrafts(cacheRoot, now: now);
+    return (prunedReceipts: pruned, deletedDrafts: deleted);
   }
 
   /// Membuat backup konsisten expenses.db + receipts/ ke file .zip.

@@ -253,4 +253,60 @@ UPDATE expenses
     );
     return rows.isNotEmpty;
   }
+
+  /// Mengurangi jumlah bulan kalender dari [d] dengan penjepitan hari akhir bulan.
+  static DateTime subtractMonths(DateTime d, int months) {
+    final totalMonths = (d.year * 12 + (d.month - 1)) - months;
+    final year = totalMonths ~/ 12;
+    var monthZero = totalMonths % 12;
+    var adjustedYear = year;
+    if (monthZero < 0) {
+      monthZero += 12;
+      adjustedYear -= 1;
+    }
+    final month = monthZero + 1;
+    final lastDay = DateTime(adjustedYear, month + 1, 0).day;
+    return DateTime(
+      adjustedYear,
+      month,
+      d.day < lastDay ? d.day : lastDay,
+    );
+  }
+
+  /// Mengambil (id, receipt_path) untuk transaksi lebih lama dari [cutoffDate]
+  /// yang masih memiliki foto nota.
+  Future<List<({int id, String receiptPath})>> findExpiredReceiptRows(
+    DateTime cutoffDate,
+  ) async {
+    final rows = await db.rawQuery(
+      'SELECT id, receipt_path FROM expenses '
+      'WHERE expense_date < ? AND receipt_path IS NOT NULL',
+      <Object?>[formatIsoDate(cutoffDate)],
+    );
+    return rows
+        .map(
+          (r) => (
+            id: (r['id']! as num).toInt(),
+            receiptPath: r['receipt_path']! as String,
+          ),
+        )
+        .toList();
+  }
+
+  /// Mengosongkan receipt_path menjadi NULL tanpa mengubah updated_at maupun input_source.
+  Future<void> clearReceiptPaths(List<int> expenseIds) async {
+    if (expenseIds.isEmpty) {
+      return;
+    }
+    await db.transaction((txn) async {
+      final batch = txn.batch();
+      for (final id in expenseIds) {
+        batch.rawUpdate(
+          'UPDATE expenses SET receipt_path = NULL WHERE id = ?',
+          <Object?>[id],
+        );
+      }
+      await batch.commit(noResult: true);
+    });
+  }
 }

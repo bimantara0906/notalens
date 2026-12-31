@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "id.notalens.app"
-    compileSdk = maxOf(flutter.compileSdkVersion, 34)
+    compileSdk = maxOf(flutter.compileSdkVersion, 36)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -16,7 +16,7 @@ android {
     defaultConfig {
         applicationId = "id.notalens.app"
         minSdk = 26
-        targetSdk = maxOf(flutter.targetSdkVersion, 34)
+        targetSdk = maxOf(flutter.targetSdkVersion, 36)
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
